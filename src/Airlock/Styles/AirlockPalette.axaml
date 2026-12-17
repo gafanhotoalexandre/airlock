@@ -1,0 +1,40 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Light">
+      <SolidColorBrush x:Key="AirlockWindowBrush" Color="#F5F8FD" />
+      <SolidColorBrush x:Key="AirlockTitleBarBrush" Color="#E7EDF5" />
+      <SolidColorBrush x:Key="AirlockSidebarBrush" Color="#EEF3FB" />
+      <SolidColorBrush x:Key="AirlockSearchBrush" Color="#F3F6FC" />
+      <SolidColorBrush x:Key="AirlockBorderBrush" Color="#CCD5E2" />
+      <SolidColorBrush x:Key="AirlockTextBrush" Color="#101B31" />
+      <SolidColorBrush x:Key="AirlockMutedBrush" Color="#52617A" />
+      <SolidColorBrush x:Key="AirlockAccentBrush" Color="#397BF0" />
+      <SolidColorBrush x:Key="AirlockSelectedBrush" Color="#D6E4FC" />
+      <SolidColorBrush x:Key="AirlockHoverBrush" Color="#E5EDF9" />
+      <SolidColorBrush x:Key="AirlockFocusBrush" Color="#2764CF" />
+      <SolidColorBrush x:Key="AirlockDangerBrush" Color="#C82D35" />
+      <SolidColorBrush x:Key="AirlockDangerHoverBrush" Color="#AA222D" />
+      <SolidColorBrush x:Key="AirlockDangerTextBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="AirlockStatusBrush" Color="#317658" />
+      <SolidColorBrush x:Key="AirlockDisabledBrush" Color="#8490A0" />
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="Dark">
+      <SolidColorBrush x:Key="AirlockWindowBrush" Color="#171F2C" />
+      <SolidColorBrush x:Key="AirlockTitleBarBrush" Color="#1B2432" />
+      <SolidColorBrush x:Key="AirlockSidebarBrush" Color="#1D2838" />
+      <SolidColorBrush x:Key="AirlockSearchBrush" Color="#202C3D" />
+      <SolidColorBrush x:Key="AirlockBorderBrush" Color="#35455B" />
+      <SolidColorBrush x:Key="AirlockTextBrush" Color="#E9EFF9" />
+      <SolidColorBrush x:Key="AirlockMutedBrush" Color="#A6B6CD" />
+      <SolidColorBrush x:Key="AirlockAccentBrush" Color="#87B0FF" />
+      <SolidColorBrush x:Key="AirlockSelectedBrush" Color="#2D4568" />
+      <SolidColorBrush x:Key="AirlockHoverBrush" Color="#26374E" />
+      <SolidColorBrush x:Key="AirlockFocusBrush" Color="#8AB5FF" />
+      <SolidColorBrush x:Key="AirlockDangerBrush" Color="#B83D49" />
+      <SolidColorBrush x:Key="AirlockDangerHoverBrush" Color="#CB4A56" />
+      <SolidColorBrush x:Key="AirlockDangerTextBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="AirlockStatusBrush" Color="#7EC8A5" />
+      <SolidColorBrush x:Key="AirlockDisabledBrush" Color="#8290A4" />
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

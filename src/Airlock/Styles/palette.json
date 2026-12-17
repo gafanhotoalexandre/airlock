@@ -1,0 +1,39 @@
+{
+  "Light": {
+    "Window": "#F5F8FD",
+    "TitleBar": "#E7EDF5",
+    "Sidebar": "#EEF3FB",
+    "Search": "#F3F6FC",
+    "Border": "#CCD5E2",
+    "Text": "#101B31",
+    "Muted": "#52617A",
+    "Accent": "#397BF0",
+    "Selected": "#D6E4FC",
+    "Hover": "#E5EDF9",
+    "Focus": "#2764CF",
+    "Danger": "#C82D35",
+    "DangerHover": "#AA222D",
+    "DangerText": "#FFFFFF",
+    "Status": "#317658",
+    "Disabled": "#8490A0"
+  },
+  "Dark": {
+    "Window": "#171F2C",
+    "TitleBar": "#1B2432",
+    "Sidebar": "#1D2838",
+    "Search": "#202C3D",
+    "Border": "#35455B",
+    "Text": "#E9EFF9",
+    "Muted": "#A6B6CD",
+    "Accent": "#87B0FF",
+    "Selected": "#2D4568",
+    "Hover": "#26374E",
+    "Focus": "#8AB5FF",
+    "Danger": "#B83D49",
+    "DangerHover": "#CB4A56",
+    "DangerText": "#FFFFFF",
+    "Status": "#7EC8A5",
+    "Disabled": "#8290A4"
+  },
+  "note": "Light based on approved mockup, Dark proposed, not approved."
+}

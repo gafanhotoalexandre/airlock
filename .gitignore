@@ -1,0 +1,13 @@
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+TestResults/
+/artifacts/
+*.log
+/*.rar
+/*.zip
+/vscode-test.json
+/e0*.json
+/experiments/results/**/*.json

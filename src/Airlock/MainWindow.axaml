@@ -1,0 +1,55 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="Airlock.MainWindow" Title="Airlock" Icon="/Assets/Brand/airlock.ico" Width="1060" Height="730" MinWidth="380" MinHeight="440" FontFamily="Segoe UI" FontSize="13" Background="{DynamicResource AirlockWindowBrush}" Foreground="{DynamicResource AirlockTextBrush}">
+<Window.Styles>
+ <Style Selector="TextBox#Query:pointerover /template/ Border#PART_BorderElement"><Setter Property="Background" Value="{DynamicResource AirlockSidebarBrush}"/></Style>
+ <Style Selector="TextBox#Query:focus /template/ Border#PART_BorderElement"><Setter Property="Background" Value="{DynamicResource AirlockWindowBrush}"/><Setter Property="BorderBrush" Value="{DynamicResource AirlockAccentBrush}"/></Style>
+ <Style Selector="Button#Stop:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="{DynamicResource AirlockDangerHoverBrush}"/><Setter Property="Foreground" Value="{DynamicResource AirlockDangerTextBrush}"/></Style>
+ <Style Selector="Button#Stop:disabled /template/ ContentPresenter"><Setter Property="Background" Value="{DynamicResource AirlockSidebarBrush}"/><Setter Property="BorderBrush" Value="{DynamicResource AirlockBorderBrush}"/></Style>
+ <Style Selector="Button#Stop:disabled /template/ ContentPresenter"><Setter Property="Foreground" Value="{DynamicResource AirlockMutedBrush}"/></Style>
+ <Style Selector="TextBlock.label"><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="FontSize" Value="16"/></Style>
+ <Style Selector="SelectableTextBlock"><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="FontSize" Value="12"/></Style>
+ <Style Selector="SelectableTextBlock.data"><Setter Property="FontFamily" Value="Consolas"/></Style>
+ <Style Selector="Border.line"><Setter Property="BorderBrush" Value="{DynamicResource AirlockBorderBrush}"/><Setter Property="BorderThickness" Value="0,0,0,1"/></Style>
+ <Style Selector="ListBoxItem"><Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="Padding" Value="0"/><Setter Property="Template"><ControlTemplate><Border Name="Row" BorderThickness="3,0,0,0" Background="Transparent" BorderBrush="Transparent"><ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"/></Border></ControlTemplate></Setter></Style>
+ <Style Selector="ListBoxItem:pointerover /template/ Border#Row"><Setter Property="Background" Value="{DynamicResource AirlockHoverBrush}"/></Style>
+ <Style Selector="ListBoxItem:selected /template/ Border#Row"><Setter Property="Background" Value="{DynamicResource AirlockSelectedBrush}"/><Setter Property="BorderBrush" Value="{DynamicResource AirlockAccentBrush}"/></Style>
+ <Style Selector="ListBoxItem:focus-visible /template/ Border#Row"><Setter Property="BorderBrush" Value="{DynamicResource AirlockAccentBrush}"/><Setter Property="BorderThickness" Value="3,1,1,1"/></Style>
+ <Style Selector="ListBox#Services > ListBoxItem">
+   <Setter Property="Template">
+     <ControlTemplate>
+       <Grid UseLayoutRounding="True">
+         <Border Name="Row" Background="Transparent" BorderBrush="Transparent" Padding="3,0,0,0">
+           <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"/>
+         </Border>
+         <Border Height="1" VerticalAlignment="Top" Background="{DynamicResource AirlockBorderBrush}" IsHitTestVisible="False"/>
+         <Border Name="SelectionRail" Width="3" HorizontalAlignment="Left" Background="Transparent" IsHitTestVisible="False"/>
+       </Grid>
+     </ControlTemplate>
+   </Setter>
+ </Style>
+ <Style Selector="ListBox#Services > ListBoxItem:selected /template/ Border#SelectionRail">
+   <Setter Property="Background" Value="{DynamicResource AirlockAccentBrush}"/>
+ </Style>
+</Window.Styles>
+<Grid RowDefinitions="Auto,*,Auto">
+ <Border Grid.Row="0" Classes="line" Padding="14,10"><Grid><TextBox PlaceholderForeground="{DynamicResource AirlockMutedBrush}" Name="Query" Background="{DynamicResource AirlockSearchBrush}" BorderBrush="{DynamicResource AirlockBorderBrush}" CornerRadius="5" Padding="34,7,60,7" PlaceholderText="Buscar porta, projeto ou processo"/><Image Source="/Assets/Icons/search-48.png" Width="18" Height="18" Margin="10,0" HorizontalAlignment="Left" IsHitTestVisible="False"/><TextBlock IsHitTestVisible="False" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="12,0" Text="Ctrl F" Foreground="{DynamicResource AirlockMutedBrush}" FontSize="11"/></Grid></Border>
+ <Grid Grid.Row="1" Name="Workspace" ColumnDefinitions="*,2*">
+  <Border Background="{DynamicResource AirlockSidebarBrush}" BorderBrush="{DynamicResource AirlockBorderBrush}" BorderThickness="0,0,1,0"><Grid RowDefinitions="Auto,Auto,*"><StackPanel Margin="18,16,18,10" Spacing="2"><TextBlock Text="Serviços locais" FontSize="21" FontWeight="Bold"/><TextBlock Name="Count" Foreground="{DynamicResource AirlockMutedBrush}"/></StackPanel>
+   <ListBox Name="ViewFilter" Grid.Row="1" Margin="14,0,12,10" Background="Transparent" BorderThickness="0" Padding="0" AutomationProperties.Name="Exibir serviços">
+     <ListBox.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ListBox.ItemsPanel>
+     <ListBox.ItemTemplate><DataTemplate><Border BorderBrush="{DynamicResource AirlockBorderBrush}" BorderThickness="1" Padding="6,5"><TextBlock FontSize="12" Text="{ReflectionBinding}"/></Border></DataTemplate></ListBox.ItemTemplate>
+   </ListBox>
+   <ListBox Name="Services" Grid.Row="2" Background="Transparent" BorderThickness="0" Padding="0"><ListBox.ItemTemplate><DataTemplate><Border Padding="13,10,13,9"><Grid ColumnDefinitions="24,*,Auto" ColumnSpacing="10"><Image Width="24" Height="24" Source="{ReflectionBinding TechnologyIcon}"/><StackPanel Grid.Column="1"><TextBlock Text="{ReflectionBinding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/><TextBlock Text="{ReflectionBinding Subtitle}" Foreground="{DynamicResource AirlockMutedBrush}" FontSize="12"/></StackPanel><TextBlock Grid.Column="2" FontFamily="Consolas" VerticalAlignment="Center" Foreground="{DynamicResource AirlockTextBrush}" TextWrapping="Wrap" MaxWidth="116" Text="{ReflectionBinding Ports}"/></Grid></Border></DataTemplate></ListBox.ItemTemplate></ListBox></Grid></Border>
+  <Grid Name="Inspector" Grid.Column="1" RowDefinitions="*,Auto"><ScrollViewer HorizontalScrollBarVisibility="Disabled"><StackPanel Margin="22,18" Spacing="10">
+   <TextBlock Name="Heading" FontSize="25" FontWeight="SemiBold" TextWrapping="Wrap" Text="Selecione um processo"/>
+   <StackPanel Name="ContentSections" Spacing="13"><SelectableTextBlock Name="Meta"/>
+   <Border Classes="line" Padding="0,2,0,12"><SelectableTextBlock Name="Basis"/></Border>
+   <TextBlock Classes="label" Text="Portas TCP"/><SelectableTextBlock Classes="data" Name="Endpoints"/>
+   <Border Classes="line"/><Grid Name="Split" ColumnDefinitions="1.2*,*" ColumnSpacing="16" RowSpacing="12"><StackPanel Spacing="7"><TextBlock Classes="label" Text="Evidências de identificação"/><SelectableTextBlock Name="Body"/></StackPanel><StackPanel Grid.Column="1" Name="ReasonPanel" Spacing="7"><TextBlock Classes="label" Text="Hierarquia observada"/><SelectableTextBlock Classes="data" Name="Tree"/><TextBlock Name="Target" FontWeight="SemiBold" TextWrapping="Wrap"/></StackPanel></Grid>
+   <Border Classes="line"/><TextBlock Classes="label" Text="Diretório de trabalho"/><SelectableTextBlock Classes="data" Name="DirectoryText"/><TextBlock Classes="label" Text="Linha de comando"/><SelectableTextBlock Classes="data" Name="CommandText"/></StackPanel>
+  </StackPanel></ScrollViewer>
+  <Border Grid.Row="1" BorderBrush="{DynamicResource AirlockBorderBrush}" BorderThickness="0,1,0,0" Padding="14,8"><Grid ColumnDefinitions="*,Auto" ColumnSpacing="8"><TextBlock Name="Outcome" VerticalAlignment="Center" TextWrapping="Wrap" FontSize="11"/><Button Grid.Column="1" Name="Stop" BorderThickness="1" CornerRadius="4" Foreground="{DynamicResource AirlockDangerTextBrush}" BorderBrush="{DynamicResource AirlockDangerBrush}" Background="{DynamicResource AirlockDangerBrush}" Padding="14,8" Content="Somente inspeção" IsEnabled="False"/></Grid></Border></Grid>
+ </Grid>
+ <Border Grid.Row="2" BorderBrush="{DynamicResource AirlockBorderBrush}" BorderThickness="0,1,0,0" Padding="12,1"><Grid ColumnDefinitions="*,Auto"><TextBlock Name="Status" VerticalAlignment="Center" FontSize="11" TextWrapping="Wrap"/><TextBlock Name="VersionText" Grid.Column="1" Margin="8,0" VerticalAlignment="Center" FontSize="11"/></Grid></Border>
+</Grid></Window>
+
+
